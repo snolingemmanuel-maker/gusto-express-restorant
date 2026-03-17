@@ -1,0 +1,270 @@
+
+html {
+    scroll-behavior: smooth; /* La page glisse doucement au lieu de sauter brutalement */
+}
+
+header {
+    display: flex;
+    justify-content: space-between; /* pousser le logo à gauche et le nav à droite*/
+    align-items: center; /*  centre tout verticalement*/
+    padding: 20px 5%; /* */
+    background:linear-gradient( to bottom, #fff, #ffffff13);
+    position: sticky;
+    top:0;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+body {
+    font-family: 'segoe UI', roboto,;
+    /*dégradé */
+    background: linear-gradient(to bottom, #f6ca09b6, rgba(90, 86, 86, 0.719));
+    
+    /* 1. Force le body à faire 100% de la hauteur de l'écran visible */
+    min-height: 100vh; 
+    
+    /* 2. Empêche le dégradé de se répéter comme une mosaïque */
+    background-repeat: no-repeat;
+    
+    /* 3. Optionnel : fixe le dégradé pour qu'il ne bouge pas quand on scrolle */
+    background-attachment: fixed;
+    
+    margin: 0;
+}
+
+nav ul{
+    display: flex; /* Aligne les liens horizontalement */
+    list-style: none; /* Enlève les points des listes */
+    gap: 30px;   /* Crée l'espace entre tes liens */
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: orangered;
+}
+.logo{
+    font-size: 50px;
+    font-weight: bold;
+}
+.logo span {
+    color: red;
+}
+
+main {
+    justify-content: center;
+    align-items: center;
+}
+
+section h1 {
+    width: fit-content;
+    padding: 5px 10px;
+    color: auto;
+    font: bolder;
+    text-decoration: none;
+    justify-content: center;
+    border-bottom: red dashed 2px;
+    text-align: center;
+    margin: auto;
+}
+
+
+
+.hero-text {
+    font-size: 50px;
+}
+
+.hero-text span {
+    color: red;
+}
+
+.menu-container {
+    max-width: 800px; 
+    margin: 50px auto; 
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05); /* Optionnel : un fond très léger pour voir la colonne */
+    border-radius: 15px;
+
+}
+
+.menu-item {
+    display: grid;
+    /* La 1ère colonne (texte) prend le maximum de place (2fr)
+       La 2ème (image) prend une taille fixe (100px)
+       La 3ème (prix) s'adapte au contenu (auto) */
+    grid-template-columns: 2fr 100px auto auto auto;
+    align-items: center; /* Aligne tout le monde sur la même ligne horizontale */
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px dashed #ccc; /* Petite ligne en pointillé stylé */
+    padding: 15px 0;
+    opacity: 0;  /* le plat est invisible au depart*/
+    animation: apparitionPlat 0.8s ease-in forwards;
+    
+}
+
+/* Le 1er plat part tout de suite (0s) */
+    .menu-item:nth-child(1){ animation-delay: 0.1s;}
+    /* Le 2ème attend un peu */
+    .menu-item:nth-child(2){ animation-delay: 0.3s;}
+    /* Le 3ème attend encore plus */
+    .menu-item:nth-child(3){ animation-delay: 0.5s;}
+    /* Et ainsi de suite pour les autres */
+    .menu-item:nth-child(4){ animation-delay: 0.7s;}
+    .menu-item:nth-child(5){ animation-delay: 0.9s;}
+    
+
+section h2 {
+    color: auto;
+    border-bottom: 2px dashed red ;
+    width: fit-content;
+    margin: auto;
+
+}
+.menu-items:hover {
+    transform: scale(1.02); /* le plat se décale un peu au survol*/
+    color: red;
+}
+
+
+.item-info h3 {
+  margin-bottom: 5px ;
+  font-size: 1.4rem;
+    color: white; /* Un jaune doré pour les titres de plats */
+}
+.item-info p {
+font-style: italic;
+    opacity: 0.9;
+    font-size: 0.95rem;
+}
+/* 1. Une seule règle pour toutes les images du menu */
+.menu-item img { 
+    width: 80px;  /* l'argeur fixe*/
+    height: 80px; /* hauteur fixe ( créer un carré)*/
+    object-fit: cover;/* MAGIE : Recadre l'image pour remplir le carré sans la déformer */
+    border-radius: 50%;
+    border: 2px solid orangered;
+    border-radius: 50%; /* optionnel : la rend ronde*/
+}
+
+.plats {
+    font-size: 50px;
+    color: orangered;
+}
+.price {
+    font-weight: 1.2rem;
+    color: orangered;
+    background: rgba(255, 69, 0, 0.1);
+    padding: 5px 15px;
+    border-radius: 20px;
+    justify-self: end;
+}
+
+.command {
+    background: #222;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.command:hover {
+    background: orangered; /* couleur d'action*/
+    transform: translateY(-20); /* petit soulèvement*/
+    box-shadow: 0 5px 12px rgba(255, 69, 0, 0.3);
+}
+
+.command:active {
+    transform: translateY(0); /* Effet de bouton cliqué*/
+}
+.about {
+    text-align: center;
+}
+
+.about h2 {
+    border-bottom: 2px dashed red ;
+    width: fit-content;
+    margin: auto;
+}
+
+.about p{
+    padding: 5px;
+    color: auto;
+    text-align: center;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 40px 0;
+    margin-top:100px;
+    border-top: 4px solid orangered;
+    opacity: 0.9;
+    border-radius: 10px 10px 0 0;
+}
+
+.footer-content p {
+    margin: 10px 0;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+@keyframes apparitionPlat {
+    0%{
+        opacity: 0;
+        transform: translateY(40px); /* il arrive de 40px plus bas*/
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0); /* il finit à sa position normal*/
+    }
+}
+
+@media (max-width: 768px) {
+    /* On garde 2 colonnes au lieu d'une seule pour que ce soit moins étiré */
+    .menu-item {
+        grid-template-columns: 1fr auto; 
+        gap: 15px;
+        text-align: left;
+        padding: 20px;
+    }
+
+    /* On force l'image et le texte à rester côte à côte, 
+       et on met le prix et le bouton en dessous */
+    .item-info {
+        grid-column: 1 / 2;
+    }
+
+    .item-img-box {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+    }
+
+    .price, .command {
+        grid-column: 1 / -1; /* Prend toute la largeur en bas */
+        justify-self: center;
+    }
+
+    header {
+        flex-direction: column;
+        padding: 15px;
+    }
+    
+    nav ul {
+        gap: 15px;
+        font-size: 0.9rem;
+    }
+}
